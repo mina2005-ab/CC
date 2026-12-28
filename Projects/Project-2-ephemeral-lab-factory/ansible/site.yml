@@ -1,0 +1,14 @@
+---
+- name: Configure Ephemeral Lab Instances by Profile
+  hosts: all
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - role: common
+    - role: web
+      when: "'profile_web' in group_names"
+    - role: php
+      when: "'profile_php' in group_names"
+    - role: devops
+      when: "'profile_devops' in group_names"

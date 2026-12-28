@@ -1,0 +1,44 @@
+---
+- name: Install Nginx and PHP-FPM
+  ansible.builtin.apt:
+    name:
+      - nginx
+      - php-fpm
+    state: present
+
+- name: Detect installed PHP-FPM service name
+  ansible.builtin.shell: systemctl list-unit-files | grep -oE 'php[0-9.]+-fpm' | head -n 1
+  register: php_fpm_service
+  changed_when: false
+
+- name: Configure Nginx to process PHP files
+  ansible.builtin.template:
+    src: default.j2
+    dest: /etc/nginx/sites-available/default
+    mode: '0644'
+  notify: Restart nginx
+
+- name: Remove default index.html if present
+  ansible.builtin.file:
+    path: /var/www/html/index.html
+    state: absent
+
+- name: Deploy PHP profile landing page
+  ansible.builtin.template:
+    src: index.php.j2
+    dest: /var/www/html/index.php
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  notify:
+    - Restart nginx
+    - Restart php-fpm
+
+- name: Ensure Nginx and PHP-FPM are running
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: yes
+  loop:
+    - nginx
+    - "{{ php_fpm_service.stdout }}"

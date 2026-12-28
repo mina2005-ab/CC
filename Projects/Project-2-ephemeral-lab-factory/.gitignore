@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.pem
+*.key
+*.crt
+.aws/
+.env
+__pycache__/
+state_registry/*.json
+*.log

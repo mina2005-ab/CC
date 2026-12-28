@@ -1,0 +1,26 @@
+plugin: amazon.aws.aws_ec2
+regions:
+  - ap-southeast-1
+
+filters:
+  instance-state-name: running
+  tag:ManagedBy: Terraform-Lab-Factory
+
+keyed_groups:
+  - key: tags.Owner
+    prefix: owner
+    separator: "_"
+  - key: tags.Environment
+    prefix: env
+    separator: "_"
+  - key: tags.Profile
+    prefix: profile
+    separator: "_"
+
+compose:
+  ansible_host: public_ip_address
+  lab_owner: tags.Owner | default('')
+  lab_environment: tags.Environment | default('')
+  lab_profile: tags.Profile | default('')
+  lab_expires_at: tags.ExpiresAt | default('')
+  lab_instance_id: instance_id

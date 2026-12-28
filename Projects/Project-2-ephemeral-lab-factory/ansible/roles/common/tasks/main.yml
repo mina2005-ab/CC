@@ -1,0 +1,15 @@
+---
+- name: Validate mandatory lab tags are present on the instance
+  ansible.builtin.assert:
+    that:
+      - lab_owner | length > 0
+      - lab_environment in ['dev', 'test', 'demo']
+      - lab_profile in ['web', 'php', 'devops']
+      - lab_expires_at | length > 0
+    fail_msg: "Rejecting run: One or more mandatory tags (Owner, Environment, Profile, ExpiresAt) are missing or invalid."
+    success_msg: "All mandatory tags verified for {{ lab_owner }}-{{ lab_environment }}."
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 3600
