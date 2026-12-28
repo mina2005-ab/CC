@@ -1,0 +1,9 @@
+aws_region     = "ap-southeast-1"
+owner          = "team-03"
+environment    = "dev"
+profile        = "web"
+instance_count = 1
+expires_at     = "2026-12-30T12:00:00Z"
+admin_cidr     = "0.0.0.0/0"
+client_cidr    = "0.0.0.0/0"
+key_name       = "my-lab-key"

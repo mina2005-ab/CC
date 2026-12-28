@@ -1,0 +1,40 @@
+---
+- name: Install Docker and Docker Compose packages
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+    state: present
+
+- name: Ensure Docker service is running and enabled
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: Create DevOps lab application directory
+  ansible.builtin.file:
+    path: /opt/devops-lab
+    state: directory
+    mode: '0755'
+
+- name: Render landing page HTML for Compose container
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /opt/devops-lab/index.html
+    mode: '0644'
+  notify: Restart devops compose
+
+- name: Render docker-compose.yml
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/devops-lab/docker-compose.yml
+    mode: '0644'
+  notify: Restart devops compose
+
+- name: Start DevOps landing page container via Docker Compose
+  ansible.builtin.command: docker compose up -d
+  args:
+    chdir: /opt/devops-lab
+  register: compose_output
+  changed_when: "'Started' in compose_output.stderr or 'Created' in compose_output.stderr"

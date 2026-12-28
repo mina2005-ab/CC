@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ephemeral Lab - {{ lab_owner }}-{{ lab_environment }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 40px; }
+    .card { background: #1e293b; border-radius: 10px; padding: 24px; max-width: 600px; margin: auto; border-left: 6px solid #38bdf8; }
+    h1 { color: #38bdf8; margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    td { padding: 10px; border-bottom: 1px solid #334155; }
+    td.key { font-weight: bold; color: #94a3b8; width: 40%; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Lab Environment Active (WEB)</h1>
+    <table>
+      <tr><td class="key">Owner</td><td>{{ lab_owner }}</td></tr>
+      <tr><td class="key">Environment</td><td>{{ lab_environment }}</td></tr>
+      <tr><td class="key">Profile</td><td>{{ lab_profile }}</td></tr>
+      <tr><td class="key">ExpiresAt (UTC)</td><td>{{ lab_expires_at }}</td></tr>
+      <tr><td class="key">Instance ID</td><td>{{ lab_instance_id }}</td></tr>
+      <tr><td class="key">Hostname</td><td>{{ ansible_hostname }}</td></tr>
+    </table>
+  </div>
+</body>
+</html>
